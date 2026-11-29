@@ -14,8 +14,9 @@ class Forecast
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column]
-    private ?int $city_id = null;
+    #[ORM\ManyToOne(inversedBy: 'forecasts')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?City $city = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
     private ?\DateTime $forecastDate = null;
@@ -44,14 +45,14 @@ class Forecast
         return $this;
     }
 
-    public function getCityId(): ?int
+    public function getCity(): ?City
     {
-        return $this->city_id;
+        return $this->city;
     }
 
-    public function setCityId(int $city_id): static
+    public function setCity(?City $city): static
     {
-        $this->city_id = $city_id;
+        $this->city = $city;
 
         return $this;
     }

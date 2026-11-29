@@ -4,6 +4,8 @@ namespace App\Entity;
 
 use App\Repository\CityRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 #[ORM\Entity(repositoryClass: CityRepository::class)]
 class City
@@ -12,6 +14,9 @@ class City
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
+
+    #[ORM\OneToMany(mappedBy: 'city', targetEntity: Forecast::class)]
+    private Collection $forecasts;
 
     #[ORM\Column(length: 255)]
     private ?string $name = null;
@@ -27,6 +32,16 @@ class City
 
     #[ORM\Column(length: 255)]
     private ?string $timezone = null;
+
+    public function __construct()
+    {
+        $this->forecasts = new ArrayCollection();
+    }
+
+    public function getForecasts(): Collection
+    {
+        return $this->forecasts;
+    }
 
     public function getId(): ?int
     {
