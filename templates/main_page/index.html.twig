@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Pogodynka{% endblock %}
+
+{% block body %}
+    <h1>Pogodynka</h1>
+    <div {{ stimulus_controller('map', { cities: cities }) }}>
+        <input type="text" list="cities-list" placeholder="Wpisz miasto..." data-map-target="search" data-action="keydown.enter->map#search">
+        <datalist id="cities-list">
+            {% for city in cities %}
+            <option value="{{ city.name }}">
+                {% endfor %}
+        </datalist>
+        <button type="button" data-action="map#search">Szukaj</button>
+        <button type="button" data-action="map#search">Szukaj</button>
+
+        <div style="display: flex; gap: 20px;">
+            <div data-map-target="map" style="height: 500px; flex: 2;"></div>
+
+            <div data-map-target="info" style="flex: 1; background: white; padding: 10px;">
+                Kliknij miasto na mapie
+            </div>
+        </div>
+    </div>
+{% endblock %}
