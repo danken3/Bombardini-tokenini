@@ -63,7 +63,7 @@ export default class extends Controller {
                 <p>Temperatura: ${city.forecast.temperature}°C</p>
                 <p>Prędkość wiatru: ${city.forecast.windSpeed} km/h</p>
                 <p>Opady: ${city.forecast.precipitation} mm</p>
-                <p>Pollen: ${city.forecast.pollenLevel}</p>
+                <p>Pylenie: ${city.forecast.pollenLevel}</p>
             `;
             this.infoTarget.append(forecast);
         }
