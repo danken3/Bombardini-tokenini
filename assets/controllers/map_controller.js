@@ -54,6 +54,19 @@ export default class extends Controller {
         coords.textContent = 'Współrzędne: ' + city.lat + ', ' + city.lng;
 
         this.infoTarget.append(title, coords);
+
+        if (city.forecast) {
+            const forecast = document.createElement('div');
+            forecast.innerHTML = `
+                <h3>Prognoza</h3>
+                <p>Data: ${city.forecast.date}</p>
+                <p>Temperatura: ${city.forecast.temperature}°C</p>
+                <p>Prędkość wiatru: ${city.forecast.windSpeed} km/h</p>
+                <p>Opady: ${city.forecast.precipitation} mm</p>
+                <p>Pollen: ${city.forecast.pollenLevel}</p>
+            `;
+            this.infoTarget.append(forecast);
+        }
     }
 
     disconnect() {

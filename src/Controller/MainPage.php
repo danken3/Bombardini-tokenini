@@ -2,6 +2,8 @@
 
 namespace App\Controller;
 
+use App\Repository\CityRepository;
+use App\Repository\ForecastRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -9,14 +11,40 @@ use Symfony\Component\Routing\Attribute\Route;
 class MainPage extends AbstractController
 {
     #[Route('/MainPage', name: 'MainPage')]
-    public function index(): Response
+    public function index(
+        CityRepository $cityRepository,
+        ForecastRepository $forecastRepository
+    ): Response
     {
-        // na razie miasta na sztywno, później weźmiemy je z bazy
-        $cities = [
-            ['id' => 1, 'name' => 'Szczecin', 'lat' => 53.4285, 'lng' => 14.5528],
-            ['id' => 2, 'name' => 'Warszawa', 'lat' => 52.2297, 'lng' => 21.0122],
-            ['id' => 3, 'name' => 'Kraków', 'lat' => 50.0647, 'lng' => 19.9450],
-        ];
+        $cities = [];
+
+        foreach ($cityRepository->findAll() as $city) {
+            $today = new \DateTime(
+                'today',
+                new \DateTimeZone($city->getTimezone())
+            );
+
+            $forecast = $forecastRepository->findOneBy([
+                'city' => $city,
+                'forecastDate' => $today,
+            ], ['id' => 'DESC']);
+
+            $cities[] = [
+                'id' => $city->getId(),
+                'name' => $city->getName(),
+                'country' => $city->getCountry(),
+                'lat' => $city->getLatitude(),
+                'lng' => $city->getLongitude(),
+                'timezone' => $city->getTimezone(),
+                'forecast' => $forecast ? [
+                    'date' => $forecast->getForecastDate()->format('d.m.Y'),
+                    'temperature' => $forecast->getTemperature(),
+                    'windSpeed' => $forecast->getWindSpeed(),
+                    'precipitation' => $forecast->getPrecipitation(),
+                    'pollenLevel' => $forecast->getPollenLevel(),
+                ] : null,
+            ];
+        }
 
         return $this->render('main_page/index.html.twig', [
             'cities' => $cities,
