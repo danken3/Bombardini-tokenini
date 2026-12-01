@@ -19,14 +19,14 @@ class MainPage extends AbstractController
         $cities = [];
 
         foreach ($cityRepository->findAll() as $city) {
-            $today = new \DateTime(
-                'today',
-                new \DateTimeZone($city->getTimezone())
-            );
+//            $today = new \DateTime(
+//                'today',
+//                new \DateTimeZone($city->getTimezone())
+//            );
 
             $forecast = $forecastRepository->findOneBy([
                 'city' => $city,
-                'forecastDate' => $today,
+                //'forecastDate' => $today,
             ], ['id' => 'DESC']);
 
             $cities[] = [
