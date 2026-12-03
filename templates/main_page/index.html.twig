@@ -1,4 +1,3 @@
-
 {% extends 'base.html.twig' %}
 
 {% block title %}Pogodynka{% endblock %}
@@ -9,18 +8,29 @@
     <div {{ stimulus_controller('map', { cities: cities }) }}>
 
         <div class="search-container">
-            <input type="text"
-                   list="cities-list"
-                   placeholder="Wpisz miasto..."
-                   aria-label="Nazwa miasta"
-                   data-map-target="search"
-                   data-action="keydown.enter->map#search">
 
-            <datalist id="cities-list">
-                {% for city in cities %}
-                    <option value="{{ city.name }}"></option>
-                {% endfor %}
-            </datalist>
+            <div class="search-wrapper"
+                 data-map-target="searchWrapper"
+                 data-action="click@window->map#closeOutside">
+
+                <input type="text"
+                       placeholder="Wpisz miasto..."
+                       aria-label="Nazwa miasta"
+                       aria-controls="city-suggestions"
+                       autocomplete="off"
+                       data-map-target="search"
+                       data-action="input->map#suggest
+                                    focus->map#suggest
+                                    keydown.enter->map#search
+                                    keydown.esc->map#hideSuggestions">
+
+                <div id="city-suggestions"
+                     class="search-suggestions"
+                     data-map-target="suggestions"
+                     hidden>
+                </div>
+
+            </div>
 
             <button type="button" data-action="map#search">
                 Szukaj
@@ -28,11 +38,16 @@
         </div>
 
         <div class="weather-container">
-            <div data-map-target="map" class="weather-map"></div>
 
-            <div data-map-target="info" class="weather-info">
+            <div data-map-target="map"
+                 class="weather-map">
+            </div>
+
+            <div data-map-target="info"
+                 class="weather-info">
                 Kliknij miasto na mapie
             </div>
+
         </div>
 
     </div>
