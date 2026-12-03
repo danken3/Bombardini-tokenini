@@ -153,6 +153,15 @@ export default class extends Controller {
             'Współrzędne: ' + city.lat + ', ' + city.lng;
 
         this.infoTarget.append(title, coords);
+        const time = document.createElement('p');
+
+        time.textContent = 'Data i godzina: ' + new Date().toLocaleString('pl-PL', {
+            timeZone: city.timezone,
+            dateStyle: 'full',
+            timeStyle: 'medium',
+        });
+
+        this.infoTarget.append(time);
 
         if (city.forecast) {
             const forecast = document.createElement('div');

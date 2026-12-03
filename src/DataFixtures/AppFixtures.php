@@ -36,7 +36,7 @@ class AppFixtures extends Fixture
             ->setCountry('PL')
             ->setLatitude(53.4289)
             ->setLongitude(14.5530)
-            ->setTimezone('UTC+1')
+            ->setTimezone('Europe/Warsaw')
         ;
 
         $city2 = new City();
@@ -45,7 +45,7 @@ class AppFixtures extends Fixture
             ->setCountry('PL')
             ->setLatitude(52.2298)
             ->setLongitude(21.0118)
-            ->setTimezone('UTC+1')
+            ->setTimezone('Europe/Warsaw')
         ;
 
         $city3 = new City();
@@ -54,7 +54,7 @@ class AppFixtures extends Fixture
             ->setCountry('PL')
             ->setLatitude(50.0647)
             ->setLongitude(19.9450)
-            ->setTimezone('UTC+1')
+            ->setTimezone('Europe/Warsaw')
         ;
 
         $city4 = new City();
@@ -63,7 +63,7 @@ class AppFixtures extends Fixture
             ->setCountry('PL')
             ->setLatitude(52.5348)
             ->setLongitude(17.5826)
-            ->setTimezone('UTC+1')
+            ->setTimezone('Europe/Warsaw')
         ;
 
         $manager->persist($city);
