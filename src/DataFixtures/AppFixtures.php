@@ -30,8 +30,8 @@ class AppFixtures extends Fixture
             ->setRoles(['ROLE_ADMIN'])
         ;
 
-        $city = new City();
-        $city
+        $PolishCity = new City();
+        $PolishCity
             ->setName('Szczecin')
             ->setCountry('PL')
             ->setLatitude(53.4289)
@@ -39,8 +39,8 @@ class AppFixtures extends Fixture
             ->setTimezone('Europe/Warsaw')
         ;
 
-        $city2 = new City();
-        $city2
+        $PolishCity2 = new City();
+        $PolishCity2
             ->setName('Warszawa')
             ->setCountry('PL')
             ->setLatitude(52.2298)
@@ -48,8 +48,8 @@ class AppFixtures extends Fixture
             ->setTimezone('Europe/Warsaw')
         ;
 
-        $city3 = new City();
-        $city3
+        $PolishCity3 = new City();
+        $PolishCity3
             ->setName('Kraków')
             ->setCountry('PL')
             ->setLatitude(50.0647)
@@ -57,8 +57,8 @@ class AppFixtures extends Fixture
             ->setTimezone('Europe/Warsaw')
         ;
 
-        $city4 = new City();
-        $city4
+        $PolishCity4 = new City();
+        $PolishCity4
             ->setName('Gniezno')
             ->setCountry('PL')
             ->setLatitude(52.5348)
@@ -66,8 +66,8 @@ class AppFixtures extends Fixture
             ->setTimezone('Europe/Warsaw')
         ;
 
-        $city5 = new City();
-        $city5
+        $PolishCity5 = new City();
+        $PolishCity5
             ->setName('Kałów')
             ->setCountry('PL')
             ->setLatitude(51.8411)
@@ -75,8 +75,8 @@ class AppFixtures extends Fixture
             ->setTimezone('Europe/Warsaw')
         ;
 
-        $city6 = new City();
-        $city6
+        $PolishCity6 = new City();
+        $PolishCity6
             ->setName('Pleśnia')
             ->setCountry('PL')
             ->setLatitude(54.2325)
@@ -84,8 +84,8 @@ class AppFixtures extends Fixture
             ->setTimezone('Europe/Warsaw')
         ;
 
-        $city7 = new City();
-        $city7
+        $PolishCity7 = new City();
+        $PolishCity7
             ->setName('Swornegacie')
             ->setCountry('PL')
             ->setLatitude(53.8604)
@@ -93,8 +93,8 @@ class AppFixtures extends Fixture
             ->setTimezone('Europe/Warsaw')
         ;
 
-        $city8 = new City();
-        $city8
+        $PolishCity8 = new City();
+        $PolishCity8
             ->setName('Żulin')
             ->setCountry('PL')
             ->setLatitude(51.0725)
@@ -102,8 +102,8 @@ class AppFixtures extends Fixture
             ->setTimezone('Europe/Warsaw')
         ;
 
-        $city9 = new City();
-        $city9
+        $PolishCity9 = new City();
+        $PolishCity9
             ->setName('Zimna woda')
             ->setCountry('PL')
             ->setLatitude(53.4507)
@@ -111,8 +111,8 @@ class AppFixtures extends Fixture
             ->setTimezone('Europe/Warsaw')
         ;
 
-        $city10 = new City();
-        $city10
+        $PolishCity10 = new City();
+        $PolishCity10
             ->setName('Zbąszynek')
             ->setCountry('PL')
             ->setLatitude(52.2500)
@@ -120,16 +120,16 @@ class AppFixtures extends Fixture
             ->setTimezone('Europe/Warsaw')
         ;
 
-        $manager->persist($city);
-        $manager->persist($city2);
-        $manager->persist($city3);
-        $manager->persist($city4);
-        $manager->persist($city5);
-        $manager->persist($city6);
-        $manager->persist($city7);
-        $manager->persist($city8);
-        $manager->persist($city9);
-        $manager->persist($city10);
+        $manager->persist($PolishCity);
+        $manager->persist($PolishCity2);
+        $manager->persist($PolishCity3);
+        $manager->persist($PolishCity4);
+        $manager->persist($PolishCity5);
+        $manager->persist($PolishCity6);
+        $manager->persist($PolishCity7);
+        $manager->persist($PolishCity8);
+        $manager->persist($PolishCity9);
+        $manager->persist($PolishCity10);
         $manager->persist($admin);
         $manager->flush();
     }
