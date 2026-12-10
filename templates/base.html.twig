@@ -31,6 +31,7 @@
 
 <body>
 
+
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
 
@@ -40,10 +41,8 @@
         </a>
 
         <div class="navbar-nav">
-
             <a class="nav-link"
-               href="{{ path('AdministratorPanel', {'_locale': app.request.locale}) }}"
-               data-turbo="false">
+               href="{{ path('AdministratorPanel', {'_locale': app.request.locale}) }}">
                 {{ 'nav.admin'|trans }}
             </a>
 
@@ -56,11 +55,30 @@
                href="{{ path('app_forecast_index', {'_locale': app.request.locale}) }}">
                 {{ 'nav.forecasts'|trans }}
             </a>
+        </div>
+
+        {% set currentRoute = app.request.attributes.get('_route') %}
+        {% set routeParams = app.request.attributes.get('_route_params')|default({}) %}
+
+        <div class="language-switch ms-auto">
+
+            <a href="{{ path(currentRoute, routeParams|merge({'_locale': 'pl'})) }}"
+               class="{{ app.request.locale == 'pl' ? 'active' : '' }}"
+               data-turbo="false">
+                PL
+            </a>
+
+            <a href="{{ path(currentRoute, routeParams|merge({'_locale': 'en'})) }}"
+               class="{{ app.request.locale == 'en' ? 'active' : '' }}"
+               data-turbo="false">
+                EN
+            </a>
 
         </div>
 
     </div>
 </nav>
+
 
 
 <div class="container mt-4">

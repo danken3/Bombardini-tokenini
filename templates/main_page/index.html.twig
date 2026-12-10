@@ -10,21 +10,6 @@
     <div class="weather-page-header">
         <h1>{{ 'weather.title'|trans }}</h1>
 
-        <div class="language-switch">
-
-            <a href="{{ path('MainPage', {'_locale': 'pl'}) }}"
-               class="{{ app.request.locale == 'pl' ? 'active' : '' }}"
-               data-turbo="false">
-                PL
-            </a>
-
-            <a href="{{ path('MainPage', {'_locale': 'en'}) }}"
-               class="{{ app.request.locale == 'en' ? 'active' : '' }}"
-               data-turbo="false">
-                EN
-            </a>
-
-        </div>
     </div>
 
     <div {{ stimulus_controller('map', {

@@ -211,18 +211,19 @@ body {
 }
 
 /* Przełącznik języka */
+
 .language-switch {
     display: flex;
     align-items: center;
     gap: 4px;
-    padding: 5px;
-    background: rgba(255, 255, 255, 0.75);
+    padding: 4px;
+    background-color: #343a40;
     border-radius: 25px;
 }
 
 .language-switch a {
-    padding: 8px 18px;
-    color: #333;
+    padding: 7px 16px;
+    color: #ffffff;
     text-decoration: none;
     border-radius: 20px;
     font-size: 14px;
@@ -231,10 +232,11 @@ body {
 }
 
 .language-switch a:hover {
-    background-color: #e3f2fd;
+    background-color: #495057;
 }
 
 .language-switch a.active {
     background-color: #1565c0;
     color: white;
 }
+
