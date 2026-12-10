@@ -12,13 +12,7 @@ use Symfony\Component\HttpFoundation\Request;
 
 class MainPage extends AbstractController
 {
-    #[Route(
-        path: [
-            'pl' => '/',
-            'en' => '/en'
-        ],
-        name: 'MainPage'
-    )]
+    #[Route('/{_locale}/MainPage', name: 'MainPage', requirements: ['_locale' => 'pl|en'])]
     public function index(
         CityRepository $cityRepository,
         ForecastRepository $forecastRepository
