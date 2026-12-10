@@ -156,7 +156,13 @@ export default class extends Controller {
             : 'pl-PL';
 
         const title = document.createElement('h2');
-        title.textContent = city.name;
+        title.textContent = city.name + ' ';
+
+        const country = document.createElement('span');
+        country.className = 'country-badge';
+        country.textContent = city.country;
+
+        title.append(country);
 
         const coords = document.createElement('p');
 
@@ -167,12 +173,14 @@ export default class extends Controller {
 
         const time = document.createElement('p');
 
-        time.textContent = t.time + ': ' +
-            new Date().toLocaleString(locale, {
-                timeZone: city.timezone,
-                dateStyle: 'full',
-                timeStyle: 'medium'
-            });
+        const offset = new Intl.DateTimeFormat(locale, {
+            timeZone: city.timezone,
+            timeZoneName: 'shortOffset'
+        }).formatToParts(new Date())
+            .find(part => part.type === 'timeZoneName')
+            .value;
+
+        time.textContent += ' (' + city.timezone + ', ' + offset + ')';
 
         this.infoTarget.append(time);
 

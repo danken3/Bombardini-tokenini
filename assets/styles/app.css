@@ -1,20 +1,167 @@
-* {
-    box-sizing: border-box;
+/* ==========================================
+   KOLORY
+   ========================================== */
+
+/* Główne kolory strony – zmieniasz tutaj, zmienia się wszędzie */
+:root {
+    --roz: #ff2bd6;
+    --roz-ramka: #ff4fd8;
+    --turkus: #29f3ff;
+    --zolty: #ffe600;
+    --ciemny-fiolet: #1e003c;
+    --tlo-panelu: rgba(20, 0, 40, 0.85);
+    --tlo-pola: rgba(30, 0, 60, 0.8);
 }
 
+
+/* ==========================================
+   STRONA
+   ========================================== */
+
+/* Plakat w tle przykryty fioletową warstwą */
 body {
-    background-color: skyblue;
-    margin: 0;
     padding: 20px;
+    min-height: 100vh;
+    color: white;
+    background:
+        linear-gradient(rgba(30, 0, 60, 0.75), rgba(30, 0, 60, 0.75)),
+        url('../images/bombardini.png') center / cover;
 }
 
-/* Wyszukiwarka */
+/* Telefon: mniejszy odstęp od krawędzi i mniejsze nagłówki */
+@media (max-width: 768px) {
+    body {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+}
+
+
+/* ==========================================
+   NAVBAR
+   ========================================== */
+
+/* Pasek z obrazkiem w tle i neonową poświatą */
+.navbar {
+    background: url('../images/navbar.png') center / cover;
+    border-bottom: 2px solid var(--roz-ramka);
+    box-shadow: 0 0 18px var(--roz);
+}
+
+/* Linki w navbarze */
+.navbar .navbar-brand,
+.navbar .nav-link {
+    color: white;
+    font-weight: bold;
+    text-shadow: 0 0 6px #ff00cc, 0 1px 3px black;
+}
+
+/* Link po najechaniu myszką */
+.navbar .nav-link:hover {
+    color: #fff3a0;
+}
+
+
+/* ==========================================
+   PRZEŁĄCZNIK JĘZYKA
+   ========================================== */
+
+/* Obudowa przełącznika */
+.language-switch {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    background-color: var(--tlo-panelu);
+    border: 2px solid var(--turkus);
+    border-radius: 25px;
+    box-shadow: 0 0 12px var(--turkus);
+}
+
+/* Przyciski PL i EN */
+.language-switch a {
+    padding: 7px 16px;
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+/* Najechanie myszką na język */
+.language-switch a:hover {
+    background-color: rgba(255, 43, 214, 0.35);
+}
+
+/* Wybrany język – musi być pod :hover, żeby nie tracił gradientu */
+.language-switch a.active {
+    background: linear-gradient(90deg, var(--turkus), var(--roz));
+    color: var(--ciemny-fiolet);
+    box-shadow: 0 0 10px var(--roz);
+}
+
+
+/* ==========================================
+   TYTUŁ "POGODYNKA"
+   ========================================== */
+
+/* Pasek z tytułem */
+.weather-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+/* Tytuł z tęczowym gradientem w kształcie liter */
+.weather-page-header h1 {
+    margin: 0;
+    font-family: Impact, 'Arial Black', sans-serif;
+    font-size: 64px;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, var(--zolty), var(--roz), var(--turkus), var(--zolty));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 8px var(--roz)) drop-shadow(0 3px 0 #3d0080);
+    animation: tecza 4s linear infinite;
+}
+
+/* Przesuwanie gradientu w tytule */
+@keyframes tecza {
+    from { background-position: 0% center; }
+    to { background-position: 200% center; }
+}
+
+/* Telefon: mniejszy tytuł */
+@media (max-width: 768px) {
+    .weather-page-header h1 {
+        font-size: 36px;
+    }
+}
+
+
+/* ==========================================
+   WYSZUKIWARKA
+   ========================================== */
+
+/* Pole i przycisk obok siebie */
 .search-container {
     display: flex;
     gap: 10px;
     margin-bottom: 20px;
 }
 
+/* Kontener pola – potrzebny, żeby lista podpowiedzi była pod polem */
 .search-wrapper {
     position: relative;
     width: 300px;
@@ -22,17 +169,50 @@ body {
     min-width: 0;
 }
 
+/* Pole do wpisywania miasta */
 .search-container input {
     width: 100%;
     min-width: 0;
-    padding: 10px;
+    padding: 10px 18px;
     font-size: 16px;
+    background-color: var(--tlo-pola);
+    color: white;
+    border: 2px solid var(--roz-ramka);
+    border-radius: 25px;
+    box-shadow: 0 0 10px var(--roz);
 }
 
+/* Szary tekst w pustym polu */
+.search-container input::placeholder {
+    color: #ffb3f0;
+}
+
+/* Pole, w którym akurat piszesz */
+.search-container input:focus {
+    outline: none;
+    border-color: var(--turkus);
+    box-shadow: 0 0 15px var(--turkus);
+}
+
+/* Przycisk Szukaj */
 .search-container > button {
     padding: 10px 20px;
     font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #2a0050;
+    background: linear-gradient(90deg, var(--zolty), var(--roz));
+    border: none;
+    border-radius: 25px;
+    box-shadow: 0 0 12px var(--roz);
     cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Przycisk Szukaj po najechaniu myszką */
+.search-container > button:hover {
+    transform: scale(1.08) rotate(-2deg);
+    box-shadow: 0 0 20px var(--zolty);
 }
 
 /* Lista podpowiedzi */
@@ -41,95 +221,136 @@ body {
     top: 100%;
     left: 0;
     right: 0;
-
-    background-color: white;
-    border: 1px solid #cccccc;
-    border-radius: 0 0 5px 5px;
-
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-
+    z-index: 2000;
+    margin-top: 6px;
     max-height: 200px;
     overflow-y: auto;
-
-    z-index: 2000;
+    background-color: var(--ciemny-fiolet);
+    border: 2px solid var(--roz-ramka);
+    border-radius: 12px;
+    box-shadow: 0 0 15px var(--roz);
 }
 
+/* Ukryta lista podpowiedzi */
 .search-suggestions[hidden] {
     display: none;
 }
 
-/* Pojedyncza podpowiedź */
+/* Jedna podpowiedź */
 .search-suggestion {
     display: block;
     width: 100%;
-
-    background-color: white;
-    border: none;
-    border-bottom: 1px solid #eeeeee;
-
     padding: 10px;
-    text-align: left;
     font-size: 16px;
-
+    text-align: left;
+    color: white;
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 79, 216, 0.3);
     cursor: pointer;
 }
 
+/* Ostatnia podpowiedź bez linii pod spodem */
 .search-suggestion:last-child {
     border-bottom: none;
 }
 
-/* Najechanie na podpowiedź */
+/* Podpowiedź po najechaniu myszką */
 .search-suggestion:hover,
 .search-suggestion:focus-visible {
-    background-color: #e3f2fd;
+    background: linear-gradient(90deg, var(--roz), #7a00ff);
 }
 
-/* Podkreślenie pasującego fragmentu */
+/* Wpisany fragment nazwy miasta */
 .search-highlight {
-    text-decoration: underline;
     font-weight: bold;
-    color: #1565c0;
+    text-decoration: underline;
+    color: var(--zolty);
 }
 
-/* Mapa i panel pogodowy */
+/* Tablet: pole rozciąga się na wolne miejsce */
+@media (max-width: 768px) {
+    .search-wrapper {
+        flex: 1;
+        width: 100%;
+    }
+}
+
+/* Telefon: przycisk pod polem, na całą szerokość */
+@media (max-width: 480px) {
+    .search-container {
+        flex-direction: column;
+    }
+
+    .search-container > button {
+        width: 100%;
+        min-height: 44px;
+    }
+}
+
+
+/* ==========================================
+   WSPÓLNY WYGLĄD PANELI
+   ========================================== */
+
+/* Ciemne tło i neonowa poświata dla panelu z info, tabel, list i formularzy */
+.weather-info,
+.table,
+.list-group,
+form:has(label) {
+    background-color: var(--tlo-panelu);
+    color: white;
+    border: 2px solid var(--roz-ramka);
+    border-radius: 12px;
+    box-shadow: 0 0 20px var(--roz);
+}
+
+
+/* ==========================================
+   MAPA I PANEL Z INFORMACJAMI
+   ========================================== */
+
+/* Mapa i panel obok siebie */
 .weather-container {
     display: flex;
     gap: 20px;
 }
 
+/* Mapa z neonową poświatą */
 .weather-map {
-    height: 500px;
     flex: 2;
     min-width: 0;
+    height: 500px;
+    border: 2px solid var(--roz-ramka);
+    border-radius: 12px;
+    box-shadow: 0 0 20px var(--roz);
 }
 
+/* Panel z informacjami o mieście */
 .weather-info {
     flex: 1;
     min-width: 0;
-    background: white;
     padding: 15px;
     overflow-wrap: anywhere;
 }
 
-
+/* Ikona pogody w panelu */
 .weather-icon {
     font-size: 100px;
     text-align: center;
     margin: 15px 0;
 }
 
+/* Temperatura w panelu */
 .weather-temperature {
     font-size: 42px;
     font-weight: bold;
     text-align: center;
     margin-bottom: 20px;
 }
-/* Tablety i telefony */
-@media (max-width: 768px) {
-    body {
-        padding: 12px;
-    }
 
+/* Tablet: panel pod mapą */
+@media (max-width: 768px) {
     .weather-container {
         flex-direction: column;
         gap: 15px;
@@ -144,46 +365,132 @@ body {
     .weather-info {
         width: 100%;
     }
-
-    .search-wrapper {
-        flex: 1;
-        width: 100%;
-    }
-
-    .search-container input {
-        width: 100%;
-    }
-
-    h1 {
-        font-size: 28px;
-    }
-
-    form input {
-        max-width: 100%;
-        font-size: 16px;
-    }
-
 }
 
-/* Małe telefony */
+/* Znaczek kraju obok nazwy miasta */
+.country-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    font-size: 16px;
+    font-weight: bold;
+    vertical-align: middle;
+    color: var(--ciemny-fiolet);
+    background: linear-gradient(90deg, var(--turkus), var(--roz));
+    border-radius: 12px;
+    box-shadow: 0 0 8px var(--roz);
+}
+
+/* Nazwa miasta w panelu */
+.weather-info h2 {
+    font-family: Impact, 'Arial Black', sans-serif;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--zolty);
+    text-shadow: 0 0 10px var(--roz), 0 2px 0 #3d0080;
+}
+
+/* Napis "Prognoza" z neonową linią pod spodem */
+.weather-info h3 {
+    margin-top: 20px;
+    padding-bottom: 5px;
+    font-size: 22px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--turkus);
+    text-shadow: 0 0 8px var(--turkus);
+    border-bottom: 2px solid var(--roz-ramka);
+}
+
+/* Telefon: niższa mapa */
 @media (max-width: 480px) {
-    .search-container {
-        flex-direction: column;
-    }
-
-    .search-wrapper {
-        width: 100%;
-    }
-
-    .search-container > button {
-        width: 100%;
-        min-height: 44px;
-    }
-
     .weather-map {
         height: 350px;
     }
+}
 
+/* ==========================================
+   TABELE I LISTY (panel admina)
+   ========================================== */
+
+/* Tabele: przezroczyste komórki, białe napisy, zaokrąglone rogi */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: white;
+    --bs-table-border-color: rgba(255, 79, 216, 0.3);
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+}
+
+/* Listy linków */
+.list-group {
+    --bs-list-group-bg: transparent;
+    --bs-list-group-color: white;
+    --bs-list-group-border-color: rgba(255, 79, 216, 0.3);
+    --bs-list-group-action-color: white;
+    --bs-list-group-action-hover-color: var(--zolty);
+    --bs-list-group-action-hover-bg: rgba(255, 43, 214, 0.25);
+}
+
+
+/* ==========================================
+   FORMULARZE (logowanie, panel admina)
+   ========================================== */
+
+/* Odstęp pól od ramki formularza */
+form:has(label) {
+    padding: 15px;
+}
+
+/* Napis nad polem */
+form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* Pola i listy wyboru  */
+form input:not([type="hidden"]),
+form select,
+form .form-select {
+    display: block;
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    font-size: 16px;
+    background-color: var(--tlo-pola);
+    color: white;
+    border: 2px solid var(--roz-ramka);
+    border-radius: 25px;
+    box-shadow: 0 0 10px var(--roz);
+}
+
+/* Pole */
+form input:not([type="hidden"]):focus,
+form select:focus,
+form .form-select:focus {
+    outline: none;
+    border-color: var(--turkus);
+    box-shadow: 0 0 15px var(--turkus);
+}
+
+/* Przyciski  */
+form button,
+form .btn {
+    padding: 10px 25px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #2a0050;
+    background: linear-gradient(90deg, var(--zolty), var(--roz));
+    border: none;
+    border-radius: 25px;
+    box-shadow: 0 0 12px var(--roz);
+}
+
+/* Telefon */
+@media (max-width: 480px) {
     form {
         display: flex;
         flex-direction: column;
@@ -193,50 +500,4 @@ body {
     form button {
         min-height: 44px;
     }
-
 }
-
-/* Nagłówek strony */
-.weather-page-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 15px;
-}
-
-.weather-page-header h1 {
-    margin: 0;
-}
-
-/* Przełącznik języka */
-
-.language-switch {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    padding: 4px;
-    background-color: #343a40;
-    border-radius: 25px;
-}
-
-.language-switch a {
-    padding: 7px 16px;
-    color: #ffffff;
-    text-decoration: none;
-    border-radius: 20px;
-    font-size: 14px;
-    font-weight: bold;
-    transition: 0.2s;
-}
-
-.language-switch a:hover {
-    background-color: #495057;
-}
-
-.language-switch a.active {
-    background-color: #1565c0;
-    color: white;
-}
-
