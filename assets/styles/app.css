@@ -195,3 +195,46 @@ body {
     }
 
 }
+
+/* Nagłówek strony */
+.weather-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.weather-page-header h1 {
+    margin: 0;
+}
+
+/* Przełącznik języka */
+.language-switch {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px;
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 25px;
+}
+
+.language-switch a {
+    padding: 8px 18px;
+    color: #333;
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.language-switch a:hover {
+    background-color: #e3f2fd;
+}
+
+.language-switch a.active {
+    background-color: #1565c0;
+    color: white;
+}

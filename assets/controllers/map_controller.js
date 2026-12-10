@@ -3,7 +3,11 @@ import * as L from 'leaflet';
 import 'leaflet/dist/leaflet.min.css';
 
 export default class extends Controller {
-    static values = { cities: Array };
+    static values = {
+        cities: Array,
+        locale: String,
+        translations: Object
+    };
 
     static targets = [
         'map',
@@ -134,65 +138,109 @@ export default class extends Controller {
 
         if (!city) {
             this.hideSuggestions();
-            alert('Nie znaleziono miasta');
+            alert(this.translationsValue.notFound);
             return;
         }
 
         this.selectCity(city);
     }
 
+
     showCity(city) {
-        // Czyścimy panel
         this.infoTarget.innerHTML = '';
+
+        const t = this.translationsValue;
+
+        const locale = this.localeValue === 'en'
+            ? 'en-GB'
+            : 'pl-PL';
 
         const title = document.createElement('h2');
         title.textContent = city.name;
 
         const coords = document.createElement('p');
+
         coords.textContent =
-            'Współrzędne: ' + city.lat + ', ' + city.lng;
+            t.coordinates + ': ' + city.lat + ', ' + city.lng;
 
         this.infoTarget.append(title, coords);
+
         const time = document.createElement('p');
 
-        time.textContent = 'Data i godzina: ' + new Date().toLocaleString('pl-PL', {
-            timeZone: city.timezone,
-            dateStyle: 'full',
-            timeStyle: 'medium',
-        });
+        time.textContent = t.time + ': ' +
+            new Date().toLocaleString(locale, {
+                timeZone: city.timezone,
+                dateStyle: 'full',
+                timeStyle: 'medium'
+            });
 
         this.infoTarget.append(time);
 
+        if (!city.forecast) {
+            const message = document.createElement('p');
+            message.textContent = t.noForecast;
 
-        if (city.forecast) {
-            const forecast = document.createElement('div');
-
-            const icon = this.getWeatherIcon(
-                city.forecast.temperature,
-                city.forecast.precipitation
-            );
-
-            forecast.innerHTML = `
-        <h3>Prognoza pogody</h3>
-
-        <div class="weather-icon">
-            ${icon}
-        </div>
-
-        <div class="weather-temperature">
-            ${city.forecast.temperature}°C
-        </div>
-
-        <p>📅 Data: ${city.forecast.date}</p>
-        <p>💨 Wiatr: ${city.forecast.windSpeed} km/h</p>
-        <p>💧 Opady: ${city.forecast.precipitation} mm</p>
-        <p>🌿 Pylenie: ${city.forecast.pollenLevel}</p>
-    `;
-
-            this.infoTarget.append(forecast);
+            this.infoTarget.append(message);
+            return;
         }
 
+        const forecast = document.createElement('div');
+
+        const heading = document.createElement('h3');
+        heading.textContent = t.forecast;
+
+        const icon = document.createElement('div');
+        icon.className = 'weather-icon';
+
+        icon.textContent = this.getWeatherIcon(
+            city.forecast.temperature,
+            city.forecast.precipitation
+        );
+
+        const temperature = document.createElement('div');
+        temperature.className = 'weather-temperature';
+
+        const formatNumber = new Intl.NumberFormat(locale, {
+            maximumFractionDigits: 2
+        });
+
+        temperature.textContent =
+            formatNumber.format(city.forecast.temperature) + '°C';
+
+        const pollenLevels = {
+            'Niski': t.low,
+            'Średni': t.medium,
+            'Wysoki': t.high
+        };
+
+        const pollen = pollenLevels[city.forecast.pollenLevel]
+            ?? city.forecast.pollenLevel;
+
+        forecast.append(heading, icon, temperature);
+
+        const details = [
+            ['📅 ' + t.date, city.forecast.date],
+
+            ['💨 ' + t.wind,
+                formatNumber.format(city.forecast.windSpeed) + ' km/h'],
+
+            ['💧 ' + t.precipitation,
+                formatNumber.format(city.forecast.precipitation) + ' mm'],
+
+            ['🌿 ' + t.pollen, pollen]
+        ];
+
+        for (const [label, value] of details) {
+            const paragraph = document.createElement('p');
+
+            paragraph.textContent = label + ': ' + value;
+
+            forecast.append(paragraph);
+        }
+
+        this.infoTarget.append(forecast);
     }
+
 
     getWeatherIcon(temperature, precipitation) {
         if (temperature <= 0 && precipitation > 0) {

@@ -1,11 +1,50 @@
+
 {% extends 'base.html.twig' %}
 
-{% block title %}Pogodynka{% endblock %}
+{% block title %}
+    {{ 'weather.title'|trans }}
+{% endblock %}
 
 {% block body %}
-    <h1>Pogodynka</h1>
 
-    <div {{ stimulus_controller('map', { cities: cities }) }}>
+    <div class="weather-page-header">
+        <h1>{{ 'weather.title'|trans }}</h1>
+
+        <div class="language-switch">
+
+            <a href="{{ path('MainPage', {'_locale': 'pl'}) }}"
+               class="{{ app.request.locale == 'pl' ? 'active' : '' }}"
+               data-turbo="false">
+                PL
+            </a>
+
+            <a href="{{ path('MainPage', {'_locale': 'en'}) }}"
+               class="{{ app.request.locale == 'en' ? 'active' : '' }}"
+               data-turbo="false">
+                EN
+            </a>
+
+        </div>
+    </div>
+
+    <div {{ stimulus_controller('map', {
+        cities: cities,
+        locale: app.request.locale,
+        translations: {
+            coordinates: 'weather.coordinates'|trans,
+            time: 'weather.time'|trans,
+            forecast: 'weather.forecast'|trans,
+            date: 'weather.date'|trans,
+            wind: 'weather.wind'|trans,
+            precipitation: 'weather.precipitation'|trans,
+            pollen: 'weather.pollen'|trans,
+            notFound: 'weather.not_found'|trans,
+            noForecast: 'weather.no_forecast'|trans,
+            low: 'weather.pollen_low'|trans,
+            medium: 'weather.pollen_medium'|trans,
+            high: 'weather.pollen_high'|trans
+        }
+    }) }}>
 
         <div class="search-container">
 
@@ -14,8 +53,8 @@
                  data-action="click@window->map#closeOutside">
 
                 <input type="text"
-                       placeholder="Wpisz miasto..."
-                       aria-label="Nazwa miasta"
+                       placeholder="{{ 'weather.search_placeholder'|trans }}"
+                       aria-label="{{ 'weather.city_name'|trans }}"
                        aria-controls="city-suggestions"
                        autocomplete="off"
                        data-map-target="search"
@@ -33,8 +72,9 @@
             </div>
 
             <button type="button" data-action="map#search">
-                Szukaj
+                {{ 'weather.search'|trans }}
             </button>
+
         </div>
 
         <div class="weather-container">
@@ -45,10 +85,13 @@
 
             <div data-map-target="info"
                  class="weather-info">
-                Kliknij miasto na mapie
+
+                {{ 'weather.click_city'|trans }}
+
             </div>
 
         </div>
 
     </div>
+
 {% endblock %}
