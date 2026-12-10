@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin Panel{% endblock %}
+
+{% block body %}
+    <h1>Administrator Panel</h1>
+
+    <div class="list-group">
+        <a href="{{ path('app_user_index') }}" class="list-group-item list-group-item-action">
+            Users
+        </a>
+
+        <a href="{{ path('app_forecast_index') }}" class="list-group-item list-group-item-action">
+            Forecasts
+        </a>
+    </div>
+{% endblock %}
