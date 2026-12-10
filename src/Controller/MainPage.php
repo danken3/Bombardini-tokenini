@@ -12,7 +12,7 @@ use Symfony\Component\HttpFoundation\Request;
 
 class MainPage extends AbstractController
 {
-    #[Route('/MainPage', name: 'MainPage')]
+    #[Route('/', name: 'MainPage')]
     public function index(
         CityRepository $cityRepository,
         ForecastRepository $forecastRepository
