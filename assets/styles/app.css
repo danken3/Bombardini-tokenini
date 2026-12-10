@@ -111,6 +111,19 @@ body {
     overflow-wrap: anywhere;
 }
 
+
+.weather-icon {
+    font-size: 100px;
+    text-align: center;
+    margin: 15px 0;
+}
+
+.weather-temperature {
+    font-size: 42px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+}
 /* Tablety i telefony */
 @media (max-width: 768px) {
     body {
@@ -149,6 +162,7 @@ body {
         max-width: 100%;
         font-size: 16px;
     }
+
 }
 
 /* Małe telefony */
@@ -179,4 +193,5 @@ body {
     form button {
         min-height: 44px;
     }
+
 }

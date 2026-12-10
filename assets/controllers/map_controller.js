@@ -163,20 +163,59 @@ export default class extends Controller {
 
         this.infoTarget.append(time);
 
+
         if (city.forecast) {
             const forecast = document.createElement('div');
 
+            const icon = this.getWeatherIcon(
+                city.forecast.temperature,
+                city.forecast.precipitation
+            );
+
             forecast.innerHTML = `
-                <h3>Prognoza</h3>
-                <p>Data: ${city.forecast.date}</p>
-                <p>Temperatura: ${city.forecast.temperature}°C</p>
-                <p>Prędkość wiatru: ${city.forecast.windSpeed} km/h</p>
-                <p>Opady: ${city.forecast.precipitation} mm</p>
-                <p>Pylenie: ${city.forecast.pollenLevel}</p>
-            `;
+        <h3>Prognoza pogody</h3>
+
+        <div class="weather-icon">
+            ${icon}
+        </div>
+
+        <div class="weather-temperature">
+            ${city.forecast.temperature}°C
+        </div>
+
+        <p>📅 Data: ${city.forecast.date}</p>
+        <p>💨 Wiatr: ${city.forecast.windSpeed} km/h</p>
+        <p>💧 Opady: ${city.forecast.precipitation} mm</p>
+        <p>🌿 Pylenie: ${city.forecast.pollenLevel}</p>
+    `;
 
             this.infoTarget.append(forecast);
         }
+
+    }
+
+    getWeatherIcon(temperature, precipitation) {
+        if (temperature <= 0 && precipitation > 0) {
+            return '🌨️';
+        }
+
+        if (precipitation >= 7) {
+            return '☔';
+        }
+
+        if (precipitation > 0) {
+            return '🌧️';
+        }
+
+        if (temperature <= 0) {
+            return '❄️';
+        }
+
+        if (temperature > 20) {
+            return '☀️';
+        }
+
+        return '⛅';
     }
 
     disconnect() {
