@@ -1,17 +1,26 @@
+
 {% extends 'base.html.twig' %}
 
-{% block title %}Admin Panel{% endblock %}
+{% block title %}
+    {{ 'nav.admin'|trans }}
+{% endblock %}
 
 {% block body %}
-    <h1>Administrator Panel</h1>
+
+    <h1>{{ 'nav.admin'|trans }}</h1>
 
     <div class="list-group">
-        <a href="{{ path('app_user_index') }}" class="list-group-item list-group-item-action">
-            Users
+
+        <a href="{{ path('app_user_index', {'_locale': app.request.locale}) }}"
+           class="list-group-item list-group-item-action">
+            {{ 'nav.users'|trans }}
         </a>
 
-        <a href="{{ path('app_forecast_index') }}" class="list-group-item list-group-item-action">
-            Forecasts
+        <a href="{{ path('app_forecast_index', {'_locale': app.request.locale}) }}"
+           class="list-group-item list-group-item-action">
+            {{ 'nav.forecasts'|trans }}
         </a>
+
     </div>
+
 {% endblock %}

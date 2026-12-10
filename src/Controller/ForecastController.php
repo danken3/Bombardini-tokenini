@@ -12,7 +12,10 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-#[Route('/forecast')]
+#[Route(path: [
+    'pl' => '/forecast',
+    'en' => '/en/forecast'
+])]
 #[IsGranted("ROLE_ADMIN")]
 final class ForecastController extends AbstractController
 {

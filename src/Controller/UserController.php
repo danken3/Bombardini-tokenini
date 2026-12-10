@@ -12,7 +12,10 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-#[Route('/user')]
+#[Route(path: [
+    'pl' => '/user',
+    'en' => '/en/user'
+])]
 #[IsGranted("ROLE_ADMIN")]
 final class UserController extends AbstractController
 {
