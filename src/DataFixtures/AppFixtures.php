@@ -131,6 +131,37 @@ class AppFixtures extends Fixture
         $manager->persist($PolishCity9);
         $manager->persist($PolishCity10);
         $manager->persist($admin);
+
+
+        $forecast = new Forecast();
+
+        $cities = [
+            $PolishCity,
+            $PolishCity2,
+            $PolishCity3,
+            $PolishCity4,
+            $PolishCity5,
+            $PolishCity6,
+            $PolishCity7,
+            $PolishCity8,
+            $PolishCity9,
+            $PolishCity10
+        ];
+
+        foreach ($cities as $city) {
+            $forecast = new Forecast();
+
+            $forecast
+                ->setCity($city)
+                ->setForecastDate(new \DateTime('today'))
+                ->setTemperature(mt_rand(-50, 250) / 10)
+                ->setWindSpeed(mt_rand(0, 400) / 10)
+                ->setPrecipitation(mt_rand(0, 100) / 10)
+                ->setPollenLevel('Niski');
+
+            $manager->persist($forecast);
+        }
+
         $manager->flush();
     }
 }
