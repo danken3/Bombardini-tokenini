@@ -173,6 +173,13 @@ export default class extends Controller {
 
         const time = document.createElement('p');
 
+        time.textContent = t.time + ': ' +
+            new Date().toLocaleString(locale, {
+                timeZone: city.timezone,
+                dateStyle: 'full',
+                timeStyle: 'medium'
+            });
+
         const offset = new Intl.DateTimeFormat(locale, {
             timeZone: city.timezone,
             timeZoneName: 'shortOffset'
