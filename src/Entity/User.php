@@ -31,6 +31,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private ?string $password = null;
 
+    /**
+     * Skrót (hash) klucza API – samego klucza nie trzymamy w bazie
+     */
+    #[ORM\Column(length: 64, nullable: true, unique: true)]
+    private ?string $apiKeyHash = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -91,6 +97,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setPassword(string $password): static
     {
         $this->password = $password;
+
+        return $this;
+    }
+
+    public function getApiKeyHash(): ?string
+    {
+        return $this->apiKeyHash;
+    }
+
+    public function setApiKeyHash(?string $apiKeyHash): static
+    {
+        $this->apiKeyHash = $apiKeyHash;
 
         return $this;
     }

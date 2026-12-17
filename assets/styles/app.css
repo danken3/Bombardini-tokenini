@@ -295,6 +295,7 @@ body {
 
 /* Ciemne tło i neonowa poświata dla panelu z info, tabel, list i formularzy */
 .weather-info,
+.api-key-box,
 .table,
 .list-group,
 form:has(label) {
@@ -303,6 +304,12 @@ form:has(label) {
     border: 2px solid var(--roz-ramka);
     border-radius: 12px;
     box-shadow: 0 0 20px var(--roz);
+}
+
+.api-key-box {
+    margin-bottom: 20px;
+    padding: 15px;
+    overflow-wrap: anywhere;
 }
 
 
