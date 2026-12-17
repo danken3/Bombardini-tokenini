@@ -18,6 +18,7 @@ class UserType extends AbstractType
                 'choices' => [
                     'User' => 'ROLE_USER',
                     'Admin' => 'ROLE_ADMIN',
+                    'API_User' => 'ROLE_API_USER',
                 ],
                 'multiple' => true,
                 'expanded' => false,

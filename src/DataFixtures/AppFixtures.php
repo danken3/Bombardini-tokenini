@@ -32,6 +32,14 @@ class AppFixtures extends Fixture
 
         $manager->persist($admin);
 
+        $apiUser = new User();
+        $apiUser
+            ->setEmail('api@api.pl')
+            ->setPassword($this->hasher->hashPassword($apiUser, 'api'))
+            ->setRoles(['ROLE_API_USER'])
+        ;
+        $manager->persist($apiUser);
+
         $PolishCity = new City();
         $PolishCity
             ->setName('Szczecin')
