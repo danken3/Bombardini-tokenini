@@ -47,6 +47,11 @@
             </a>
 
             <a class="nav-link"
+               href="{{ path('ApiPanel', {'_locale': app.request.locale}) }}">
+                {{ 'nav.api'|trans }}
+            </a>
+
+            <a class="nav-link"
                href="{{ path('app_user_index', {'_locale': app.request.locale}) }}">
                 {{ 'nav.users'|trans }}
             </a>
