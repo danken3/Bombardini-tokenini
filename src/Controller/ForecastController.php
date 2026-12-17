@@ -74,10 +74,29 @@ final class ForecastController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_forecast_delete', methods: ['POST'])]
-    public function delete(Request $request, Forecast $forecast, EntityManagerInterface $entityManager): Response
-    {
+    public function delete(
+        Request $request,
+        Forecast $forecast,
+        EntityManagerInterface $entityManager
+    ): Response {
         if ($this->isCsrfTokenValid('delete'.$forecast->getId(), $request->getPayload()->getString('_token'))) {
+
+            $city = $forecast->getCity();
+
             $entityManager->remove($forecast);
+
+            $newForecast = new Forecast();
+
+            $newForecast
+                ->setCity($city)
+                ->setForecastDate(new \DateTime('today'))
+                ->setTemperature(mt_rand(-50, 250) / 10)
+                ->setWindSpeed(mt_rand(0, 400) / 10)
+                ->setPrecipitation(mt_rand(0, 100) / 10)
+                ->setPollenLevel('Wysoki');
+
+            $entityManager->persist($newForecast);
+
             $entityManager->flush();
         }
 
